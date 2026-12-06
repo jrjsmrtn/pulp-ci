@@ -21,7 +21,7 @@
 # --- build stage -----------------------------------------------------------
 # Compilers live here and nowhere else. Anything without an arm64/amd64 wheel
 # is built in this stage; the runtime stage never gains a toolchain.
-FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS build
+FROM docker.io/library/python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
 
 RUN apt-get update \
 	&& apt-get install --no-install-recommends --assume-yes \
@@ -49,7 +49,7 @@ RUN pip install --no-cache-dir --upgrade pip \
 RUN pip freeze > "${VIRTUAL_ENV}/requirements.lock"
 
 # --- runtime stage ---------------------------------------------------------
-FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+FROM docker.io/library/python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 ENV VIRTUAL_ENV=/opt/venv \
 	PATH="/opt/venv/bin:${PATH}" \
