@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
 - Re-pin the `python:3.14-slim` base to the digest carrying Python 3.14.10. The previous pin held
   3.14.8, whose CVE-2026-115557 (critical) has failed the grype gate on every CI run since
   2026-11-02; Dependabot proposed a move to 3.15-slim instead of a new 3.14-slim digest
+- Ignore CVE-2026-119170 (High) in the grype gate until Python 3.14.11 is released. grype lists it
+  as fixed in 3.14.11, which does not exist yet; the entry in `.grype.yaml` says when to remove it
 
 ## [0.1.3] - 2026-10-02
 

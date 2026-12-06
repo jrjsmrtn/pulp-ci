@@ -15,3 +15,9 @@ ignore:
   - fix-state: wont-fix
   - fix-state: not-fixed
   - fix-state: unknown
+  # Temporary, added 2026-12-06. grype records CVE-2026-119170 (High) as fixed
+  # in Python 3.14.11, but no 3.14.11 has been released and no python:3.14-slim
+  # image carries it, so the fix the policy above waits for is not installable;
+  # 3.15-slim does not build pulpcore's static assets yet. Delete this entry when
+  # the base is re-pinned to a 3.14.11 digest.
+  - vulnerability: CVE-2026-119170
