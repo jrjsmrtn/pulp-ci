@@ -11,6 +11,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-06
+
+### Changed
+
+- CI: seven GitHub Actions updates from Dependabot (#10)
+
 ### Security
 
 - Re-pin the `python:3.14-slim` base to the digest carrying Python 3.14.10. The previous pin held
